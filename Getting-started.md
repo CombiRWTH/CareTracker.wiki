@@ -1,0 +1,72 @@
+
+
+
+To use the software webapp locally, we provide different modes of operation, which are listed [here](#modes-of-operation). Additionally the webapp requires certain environment variables.
+
+## Environment Variables
+
+
+This django project requires multiple environment variables. These variables should be set in an `.env` file. You can choose to use the default SQLite database for development by removing the `DB_HOST` variable.
+
+```dosini
+# Admin credentials for the admin route
+DJANGO_SUPERUSER_PASSWORD=password
+DJANGO_SUPERUSER_USERNAME =admin
+DJANGO_SUPERUSER_EMAIL=''
+
+# Database credentials
+DB_NAME=medical-staff-assessment
+DB_USER=postgres
+DB_PASSWORD=mypassword
+DB_PORT=5432
+DB_HOST=db
+
+# Web port
+WEB_PORT=8000
+```
+
+## Modes of Operation
+
+1. We provide an `docker-compose.yml`, which runs a Postgres database and also runs the Django app in a container. This is the **recommended** way for working on that project. All changes are mapped into the container via a volume mount. The provided Dockerfile also creates a superuser automatically and handles existing migrations.
+2. You can also only run the Postgres Database in a standalone container and run the Django app locally. Please adapt your `.env` file accordingly (set the `DB_HOST` and other parameters). After that refer to the setup in the [Running Django locally section](#running-django-locally). 
+3. You can run the Django app locally with an SQLite database. Therefore, remove the `DB_HOST` variable from your `.env` file and follow the steps in the [Running Django locally section](#running-django-locally).
+
+### Running Docker
+If you want to use the provided `docker-compose.yml`, please follow this section.
+
+Before running the following commands, install [Docker](https://www.docker.com/).
+Also create the .env file (see Section [Environment Variables](#environment-variables) for required fields).
+
+```shell
+docker compose build
+docker compose up
+```
+
+### Running Django locally
+
+To run the Django project locally please execute the following commands. Please activate your virtual environment if you are using one.
+
+```shell
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
+```
+
+#### Creating a superuser if needed
+
+To access the admin page under `http://localhost:8000/admin` you have to create an admin user:
+
+```shell
+python manage.py createsuperuser
+```
+
+### Loading example data
+
+The example data is loaded with the following command. Please make sure that your database is running and you are in the correct venv.
+
+```shell
+python manage.py loaddata "./example_data/all_data.json"
+```
+
+
+
