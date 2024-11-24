@@ -69,4 +69,16 @@ python manage.py loaddata "./example_data/all_data.json"
 ```
 
 
+# Linting
+
+We use flake for linting. Run it with
+
+```shell
+flake8 .
+```
+
+Flake will also run on the pipeline if you push your code to GitHub.
+
+If you use a virtual environment, run `flake8` from the `Scripts` folder in the `venv` folder.
+
 
