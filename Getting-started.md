@@ -44,6 +44,32 @@ docker compose up
 
 ## Running Django locally
 
+
+### Prerequisites
+Please install Python, we recommend version `3.12`.
+
+#### Install packages
+
+We recommend using a virtual environment to manage the packages. 
+
+Create a virtual environment with:
+
+```shell
+python -m venv /path/to/new/virtual/environment
+```
+
+IDEs like PyCharm also offer built in management for venv.
+
+If you run into errors, please refer to the [venv documentation](https://docs.python.org/3/library/venv.html).
+
+After activating your virtual environment, please run the following command from the project root to install the required packages.
+
+```shell
+pip install -r requirements.txt
+```
+
+### Running the Django application
+
 To run the Django project locally please execute the following commands. Please activate your virtual environment if you are using one.
 
 ```shell
