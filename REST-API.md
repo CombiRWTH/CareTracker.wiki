@@ -20,8 +20,8 @@ The backend provides a REST API for easy communication between back- and fronten
    {
       "id":"int",
       "name":"string",
-      "lastClassification":"Date",  // Optional, Random Values possible
-      "currentBed": "string" // Optional, Random Values possible
+      "lastClassification":"Date",
+      "currentBed": "string"
    }
 ]
 ```
