@@ -14,7 +14,7 @@ The backend provides a REST API for easy communication between back- and fronten
 ]
 ```
 
-* GET: `/api/stations/<station_id>`: Returns the patients for a station:
+* GET: `/api/stations/<int:station_id>/`: Returns the patients for a station:
 ```json
 [
    {
@@ -25,7 +25,7 @@ The backend provides a REST API for easy communication between back- and fronten
    }
 ]
 ```
-* GET `/questions/<int:station_id>/<int:patient_id>/<str:date>/` Returns the current classification state
+* GET `/api/questions/<int:station_id>/<int:patient_id>/<str:date>/` Returns the current classification state
 ```json
 {
    "id":"int",
@@ -61,7 +61,7 @@ The backend provides a REST API for easy communication between back- and fronten
    ]
 }
 ```
-* PUT /questions/<int:station_id>/<int:patient_id>/<str:date>/`: Update a selection for a question
+* PUT `/api/questions/<int:station_id>/<int:patient_id>/<str:date>/`: Update a selection for a question
 Body:
 ```json
 {
@@ -70,7 +70,7 @@ Body:
 }
 ```
 
-* GET `/calculate/<int:station_id>/<int:patient_id>/<str:date>/`: Returns the current results
+* GET `/api/calculate/<int:station_id>/<int:patient_id>/<str:date>/`: Returns the current results
 ```json
 {
    "category1":"string",
