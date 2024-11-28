@@ -25,93 +25,56 @@ The backend provides a REST API for easy communication between back- and fronten
    }
 ]
 ```
-
-
-* GET: `/api/questions/1/`: Returns the questions including a 'selected' attribute (True if this option has been previously selected)
-
-* POST: `/api/questions/<patient_id>/`: Enter an entry for the patient:
+* GET `/questions/<int:station_id>/<int:patient_id>/<str:date>/` Returns the current classification state
 ```json
 {
-    "is_in_isolation": "bool",
-    "data_accepted": "bool",
-    "station": "int",
-    "room_name": "string",
-    "bed_numer": "string",
-    "barthel_index": "any",
-    "expanded_barthel_index": "any",
-    "mini_mental_status": "any",
-    "selected_care_services": [
-        {
-            "id": "int", 
-            "field_id__name": "string", 
-            "field_id__short": "string", 
-            "category_id__name": "string", 
-            "name": "string", 
-            "severity": "int", 
-            "description": "string", 
-            "selected": "bool"
-        } 
-    ]
- }
+   "id":"int",
+   "isDayOfAdmission":"bool",
+   "isDayOfDischarge":"bool",
+   "isInIsolation":"bool"
+   "fields":[
+      {
+         "id":"int",
+         "name":"string",
+         "short":"string",
+         "categories":[
+            {
+               "id":"int",
+               "name":"string",
+               "short":"string", // Empty string possible for now
+               "severities":[
+                  {
+                     "severity":"int",
+                     "options":[
+                        {
+                           "id":"int",
+                           "index":"int",
+                           "short":"string", // Empty string possible for now
+                           "description":"string"
+                        }
+                     ]
+                  }
+               ]
+            }
+         ]
+      }
+   ]
+}
 ```
-
-* POST: `/api/calculate/`: Calculates the minutes calculated for a patient based on the data provided.
-
+* PUT /questions/<int:station_id>/<int:patient_id>/<str:date>/`: Update a selection for a question
+Body:
 ```json
 {
-    "barthel_index": "int",
-    "expanded_barthel_index": "int",
-    "mini_mental_status": "int",
-    "is_in_isolation": "bool",
-    "selected_care_services": [
-        {
-            "id": "int", 
-            "field_id__name": "string", 
-            "field_id__short": "string", 
-            "category_id__name": "string", 
-            "name": "string", 
-            "severity": "int", 
-            "description": "string", 
-            "selected": "bool"
-        } 
-    ]
- }
+   "id":"int",
+   "selcted":"bool"
+}
 ```
 
-## Example
-For answering a new question:
-
-```python
-const postData = {
-    is_in_isolation: false,
-    data_accepted: true,
-    station: 1,
-    room_name: 'Testraum',
-    bed_number: 1,
-    barthel_index: 20,
-    expanded_barthel_index: 20,
-    mini_mental_status: 20,
-    selected_care_services: [
-        {
-            id: 1,
-            field_id__name: "Allgemeine Pflege",
-            field_id__short: "A",
-            category_id__name: "Körperpflege",
-            name: "A-koerperpflege-1-1",
-            severity: 1,
-            description: "Alle Patienten, die nicht A2, A3 oder A4 zugeordnet werden.",
-            selected: true
-        },
-        {
-            id: 2,
-            field_id__name: "Allgemeine Pflege",
-            field_id__short: "A",
-            category_id__name: "Körperpflege",
-            name: "A-koerperpflege-2-1",
-            severity: 2,
-            description: "Hilfe bei überwiegend selbständiger Körperpflege",
-            selected: false
-        },
-    ],
+* GET `/calculate/<int:station_id>/<int:patient_id>/<str:date>/`: Returns the current results
+```json
+{
+   "category1":"string",
+   "category2":"string",
+   "minutes":"int",
 }
 ```
