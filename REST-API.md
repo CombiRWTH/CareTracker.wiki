@@ -2,8 +2,20 @@ The backend provides a REST API for easy communication between back- and fronten
 
 # Endpoints
 
+* GET: `/api/stations/`: Returns all stations:
 
-* GET: `http://localhost:8000/api/questions/1/`: Returns the questions including a 'selected' attribute (True if this option has been previously selected)
+```json
+[
+    {
+        "id": 1,
+        "name": "AB",
+        "patientCount": 0
+    }
+]
+```
+
+
+* GET: `/api/questions/1/`: Returns the questions including a 'selected' attribute (True if this option has been previously selected)
 
 * POST: `/api/questions/<patient_id>/`: Enter an entry for the patient:
 ```json
