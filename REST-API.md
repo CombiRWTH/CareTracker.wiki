@@ -14,6 +14,18 @@ The backend provides a REST API for easy communication between back- and fronten
 ]
 ```
 
+* GET: `/api/stations/<station_id>`: Returns the patients for a station:
+```json
+[
+   {
+      "id":"int",
+      "name":"string",
+      "lastClassification":"Date",  // Optional, Random Values possible
+      "currentBed": "string" // Optional, Random Values possible
+   }
+]
+```
+
 
 * GET: `/api/questions/1/`: Returns the questions including a 'selected' attribute (True if this option has been previously selected)
 
