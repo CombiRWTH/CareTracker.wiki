@@ -26,6 +26,8 @@ The backend provides a REST API for easy communication between back- and fronten
 ]
 ```
 * GET `/api/questions/<int:station_id>/<int:patient_id>/<str:date>/` Returns the current classification state
+
+(**KEYS ARE DIFFERENT**)
 ```json
 {
    "id":"int",
