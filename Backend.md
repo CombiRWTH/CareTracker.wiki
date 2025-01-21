@@ -1,3 +1,3 @@
 # Database Model
 
-![DB-Model-PBBV-19-11-2024](https://github.com/user-attachments/assets/141f1133-ccbd-4ccf-8212-04bb3198b177)
+![PPBP new-2](https://github.com/user-attachments/assets/0c0a0cd4-9d3f-43d3-b0f4-4153f2d7b246)
