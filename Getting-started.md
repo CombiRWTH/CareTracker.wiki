@@ -1,12 +1,12 @@
 
 
 
-To use the software webapp locally, we provide different modes of operation, which are listed [here](#modes-of-operation). Additionally the webapp requires certain environment variables.
+To use CarePlanner locally, we provide different modes of operation, which are listed [here](#modes-of-operation). Additionally, the webapp requires certain environment variables.
 
 # Environment Variables
 
 
-This django project requires multiple environment variables. These variables should be set in an `.env` file. You can choose to use the default SQLite database for development by removing the `DB_HOST` variable.
+This Django project requires multiple environment variables. These variables should be set in an `.env` file. You can choose to use the default SQLite database for development by removing the `DB_HOST` variable.
 
 ```dosini
 # Admin credentials for the admin route
@@ -70,7 +70,7 @@ pip install -r requirements.txt
 
 ### Running the Django application
 
-To run the Django project locally please execute the following commands. Please activate your virtual environment if you are using one.
+To run the Django project locally, please execute the following commands. Please activate your virtual environment if you are using one.
 
 ```shell
 python manage.py makemigrations
